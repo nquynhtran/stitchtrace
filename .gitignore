@@ -1,0 +1,33 @@
+# --- Private: never push (notes, AI tooling) ---
+.notes/
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Java / Maven / Gradle ---
+target/
+build/
+.gradle/
+*.class
+*.log
+
+# --- Node / Angular ---
+node_modules/
+dist/
+.angular/
+
+# --- E2E reports ---
+playwright-report/
+test-results/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
