@@ -1,5 +1,7 @@
 # stitchtrace
 
+[![CI](https://github.com/nquynhtran/stitchtrace/actions/workflows/ci.yml/badge.svg)](https://github.com/nquynhtran/stitchtrace/actions/workflows/ci.yml)
+
 RFID-based quality control & traceability for garment production — Spring Boot · Angular · PostgreSQL
 
 > 🚧 **Work in progress** — Phase 0 (foundation & walking skeleton).
@@ -20,17 +22,55 @@ Planned MVP:
 
 | Layer | Technology |
 |---|---|
-| Backend | Java 25, Spring Boot 4 |
-| Database | PostgreSQL, Flyway |
+| Backend | Java 25 (Temurin), Spring Boot 4.2.0 |
+| Database | PostgreSQL 17, Flyway |
 | Frontend | Angular, TypeScript |
-| Testing | JUnit 5, Mockito, Testcontainers |
+| Testing | JUnit 5, Mockito, Testcontainers, Playwright |
 | DevOps | Docker Compose, GitHub Actions, Azure |
-
-Exact versions will be pinned here once the project is initialized.
 
 ## Getting started
 
-_Coming soon_ — the goal is a single `docker compose up`.
+### Prerequisites
+
+- **JDK 25** (e.g. Eclipse Temurin via SDKMAN)
+- **Docker** with Docker Compose
+
+### Run locally
+
+1. Start PostgreSQL:
+   ```bash
+   docker compose up -d
+   ```
+
+2. Run the Spring Boot backend:
+   ```bash
+   cd backend
+   ./mvnw spring-boot:run
+   ```
+
+3. Verify the health endpoints:
+   ```bash
+   curl http://localhost:8080/api/v1/health
+   # {"status":"UP","service":"stitchtrace"}
+
+   curl http://localhost:8080/actuator/health
+   # {"status":"UP"}
+   ```
+
+### Run tests
+
+With PostgreSQL running (`docker compose up -d`):
+
+```bash
+cd backend
+./mvnw verify
+```
+
+### Stop services
+
+```bash
+docker compose down
+```
 
 ## Documentation
 
