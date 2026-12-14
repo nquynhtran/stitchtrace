@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: stitchtrace
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:stitchtrace}
+    username: ${POSTGRES_USER:stitchtrace}
+    password: ${POSTGRES_PASSWORD:stitchtrace}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
