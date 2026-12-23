@@ -4,7 +4,7 @@
 
 RFID-based quality control & traceability for garment production — Spring Boot · Angular · PostgreSQL
 
-> 🚧 **Work in progress** — Phase 0 (foundation & walking skeleton).
+> 🚧 **Work in progress** — Milestone M1 (core backend).
 
 ## What it does
 
@@ -37,7 +37,7 @@ Planned MVP:
 
 ### Run locally
 
-1. Start PostgreSQL:
+1. Start PostgreSQL (optional: copy `.env.example` to `.env` to customize defaults):
    ```bash
    docker compose up -d
    ```
@@ -59,7 +59,7 @@ Planned MVP:
 
 ### Run tests
 
-With PostgreSQL running (`docker compose up -d`):
+Requires Docker running (Testcontainers starts an ephemeral PostgreSQL 17 container automatically):
 
 ```bash
 cd backend
